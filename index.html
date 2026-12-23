@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hacker Academy</title>
+<style>
+*{box-sizing:border-box}
+body{
+ background:#050505;color:#00ff66;
+ font-family:monospace;margin:0;
+}
+header{text-align:center;padding:25px;
+ border-bottom:1px solid #00ff66}
+h1{text-shadow:0 0 15px #00ff66}
+.container{max-width:750px;margin:auto;padding:15px}
+.card{
+ background:#101010;border:1px solid #00ff66;
+ border-radius:10px;padding:18px;margin:18px 0;
+}
+h2{color:#00ff99}
+button{
+ background:#00ff66;color:black;
+ padding:10px 17px;border:0;
+ border-radius:5px;font-weight:bold;
+ cursor:pointer;margin:5px 0;
+}
+textarea{
+ width:100%;height:130px;
+ background:#000;color:#00ff66;
+ border:1px solid #00ff66;padding:12px;
+ font-family:monospace;
+}
+iframe{
+ width:100%;height:160px;
+ background:white;border:0;border-radius:5px;
+}
+input{
+ background:#000;color:#00ff66;
+ border:1px solid #00ff66;padding:10px;
+ width:100%;
+}
+footer{text-align:center;padding:20px;color:#666}
+</style>
+</head>
+<body>
+
+<header>
+<h1>☠ HACKER ACADEMY</h1>
+<p>LEARN • CODE • PROTECT</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>01. ABOUT HACKING</h2>
+<p>Belajar memahami komputer, jaringan,
+programming dan cybersecurity secara legal.</p>
+</div>
+
+<div class="card">
+<h2>02. LEARN HTML</h2>
+<p>HTML digunakan untuk membuat struktur website.</p>
+<textarea id="htmlcode"><h1>Hello Hacker!</h1>
+<p>Welcome to my website.</p></textarea>
+<button onclick="runHTML()">RUN CODE</button>
+<iframe id="preview"></iframe>
+</div>
+
+<div class="card">
+<h2>03. LEARN CSS</h2>
+<p>CSS digunakan untuk mempercantik website.</p>
+<textarea id="csscode">body {
+ background: black;
+ color: lime;
+ text-align: center;
+}
+h1 {
+ text-shadow: 0 0 10px lime;
+}</textarea>
+<button onclick="runCSS()">RUN CSS</button>
+<iframe id="csspreview"></iframe>
+</div>
+
+<div class="card">
+<h2>04. LEARN JAVASCRIPT</h2>
+<p>JavaScript membuat website menjadi interaktif.</p>
+<textarea id="jscode">alert("HELLO HACKER!");
+console.log("System Ready");</textarea>
+<button onclick="runJS()">RUN JAVASCRIPT</button>
+<div id="jsresult">Output akan muncul di sini.</div>
+</div>
+
+<div class="card">
+<h2>05. LEARN PYTHON</h2>
+<p>Contoh kode Python dasar:</p>
+<textarea id="pythoncode">nama = "Hacker"
+print("Hello", nama)
+print("Welcome to Python!")</textarea>
+<p>Salin kode ini ke editor Python untuk menjalankannya.</p>
+</div>
+
+<div class="card">
+<h2>06. CYBERSECURITY</h2>
+<ul>
+<li>Belajar IP Address</li>
+<li>Memahami DNS</li>
+<li>Belajar keamanan password</li>
+<li>Memahami HTTPS</li>
+<li>Belajar ethical hacking</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>07. HACKER TERMINAL</h2>
+<div id="terminal">SYSTEM READY...</div>
+<br>
+<button onclick="start()">START SYSTEM</button>
+</div>
+
+</div>
+
+<footer>
+ETHICAL HACKING ONLY<br>
+© 2026 HACKER ACADEMY
+</footer>
+
+<script>
+function runHTML(){
+let code=document.getElementById("htmlcode").value;
+document.getElementById("preview").srcdoc=code;
+}
+
+function runCSS(){
+let css=document.getElementById("csscode").value;
+document.getElementById("csspreview").srcdoc=
+"<style>"+css+"</style><h1>HELLO HACKER</h1><p>CSS PREVIEW</p>";
+}
+
+function runJS(){
+let code=document.getElementById("jscode").value;
+let output=document.getElementById("jsresult");
+output.textContent="JavaScript dijalankan! Cek kode dan hasilnya di console browser.";
+try{
+let logs=[];
+new Function("console",code)({
+log:(...args)=>logs.push(args.join(" "))
+});
+output.textContent=logs.join("\n")||"Program selesai!";
+}catch(e){
+output.textContent="Error: "+e.message;
+}
+}
+
+function start(){
+let messages=[
+"> Initializing...",
+"> Loading programming modules...",
+"> HTML loaded...",
+"> CSS loaded...",
+"> JavaScript loaded...",
+"> Cybersecurity ready!",
+"> SYSTEM ONLINE!"
+];
+let i=0;
+let t=document.getElementById("terminal");
+t.textContent="";
+let timer=setInterval(()=>{
+t.textContent+=messages[i]+"\n";
+i++;
+if(i>=messages.length)clearInterval(timer);
+},600);
+}
+</script>
+
+</body>
+</html>
